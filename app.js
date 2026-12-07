@@ -1,6 +1,6 @@
-import { erkenneAdresse, adresseVollstaendig } from './parser.js';
-import { lade, speichere, neueId } from './speicher.js';
-import { baueEtiketten, baueTestmarken, adressZeilen } from './etikett.js';
+import { erkenneAdresse, adresseVollstaendig } from './parser.js?v=3';
+import { lade, speichere, neueId } from './speicher.js?v=3';
+import { baueEtiketten, baueTestmarken, adressZeilen } from './etikett.js?v=3';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -322,7 +322,7 @@ async function verarbeitePdf(bytes) {
   marken.forEach(m => URL.revokeObjectURL(m.url));
   marken = [];
   try {
-    const { leseMarken } = await import('./marken.js');
+    const { leseMarken } = await import('./marken.js?v=3');
     marken = await leseMarken(bytes, { ganzeSeite: $('#ganzeSeite').checked });
   } catch (err) {
     console.error(err);

@@ -1,6 +1,6 @@
 // Liest ein Internetmarken-PDF aus dem Post-Shop und schneidet jede Marke als Bild aus.
 import * as pdfjs from './vendor/pdf.min.mjs';
-import { findeBereiche } from './blobs.js';
+import { findeBereiche } from './blobs.js?v=3';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
 
