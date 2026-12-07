@@ -15,7 +15,8 @@ export function lade(speicher = globalThis.localStorage, jetzt = Date.now()) {
 }
 
 export function speichere(daten, speicher = globalThis.localStorage) {
-  speicher.setItem(SCHLUESSEL, JSON.stringify({ offen: daten.offen, verschickt: daten.verschickt }));
+  const { offen, verschickt, probe = false, anleitungGesehen = false } = daten;
+  speicher.setItem(SCHLUESSEL, JSON.stringify({ offen, verschickt, probe, anleitungGesehen }));
 }
 
 export function neueId() {

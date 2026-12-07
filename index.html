@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Versandetiketten</title>
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Etiketten">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,26 +12,47 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <script>try{if(sessionStorage.getItem('ve-splash'))document.documentElement.classList.add('ohne-splash')}catch(e){}</script>
   <script src="vendor/pdf-lib.min.js" defer></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Versandetiketten</h1>
-    <p class="unter">Maxibrief · Kleinanzeigen · 4x6</p>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-bild">
+      <div class="sp-etikett">
+        <span class="sp-zeile l1"></span><span class="sp-zeile l2"></span><span class="sp-zeile l3"></span>
+      </div>
+      <div class="sp-marke"><i></i></div>
+    </div>
+    <div class="sp-name">Versand<b>etiketten</b></div>
+    <div class="sp-sub">Chat rein · Etikett raus</div>
+  </div>
+  <header class="kopf">
+    <div>
+      <h1 id="titel">Adresse erfassen</h1>
+      <p class="unter" id="untertitel">Käufer-Nachricht einfügen</p>
+    </div>
+    <button id="hilfeKnopf" class="rund" aria-label="Hilfe zu dieser Seite">?</button>
   </header>
 
+  <div id="probeBanner" class="probe" hidden>
+    <span>🧪 <b>Probelauf</b> – nichts davon ist echt</span>
+    <button id="probeEnde" class="mini">Beenden</button>
+  </div>
+
   <main>
-    <!-- 1. Adresse erfassen -->
-    <section class="karte">
-      <h2><span class="schritt">1</span> Adresse aus dem Chat</h2>
-      <textarea id="chat" rows="5" placeholder="Nachricht des Käufers hier einfügen …"></textarea>
-      <div class="knoepfe">
-        <button id="einfuegen" class="zweit">Aus Zwischenablage</button>
-        <button id="erkennen">Adresse erkennen</button>
+    <!-- ERFASSEN -->
+    <section class="ansicht" data-ansicht="erfassen">
+      <div class="karte">
+        <textarea id="chat" rows="6" placeholder="Nachricht des Käufers aus Kleinanzeigen hier einfügen …"></textarea>
+        <div class="knoepfe">
+          <button id="einfuegen" class="zweit">📋 Einfügen</button>
+          <button id="erkennen">Adresse erkennen</button>
+        </div>
       </div>
 
-      <form id="formular" hidden>
+      <form id="formular" class="karte" hidden>
+        <h2>Bitte prüfen</h2>
         <ul id="hinweise" class="hinweise"></ul>
         <label>Name <input name="name" autocomplete="off" required></label>
         <label>Zusatz (c/o, Etage …) <input name="zusatz" autocomplete="off"></label>
@@ -40,71 +61,112 @@
           <label class="plz">PLZ <input name="plz" inputmode="numeric" pattern="\d{5}" maxlength="5" required></label>
           <label class="ort">Ort <input name="ort" autocomplete="off" required></label>
         </div>
-        <label>Notiz für dich (kommt nicht aufs Etikett) <input name="notiz" autocomplete="off" placeholder="z. B. Artikel"></label>
+        <label>Notiz für dich (nicht aufs Etikett) <input name="notiz" autocomplete="off" placeholder="z. B. Artikel"></label>
         <div class="knoepfe">
           <button type="button" id="abbrechen" class="zweit">Verwerfen</button>
-          <button type="submit">Zur Liste</button>
+          <button type="submit" id="speichern">Zur Liste</button>
         </div>
       </form>
     </section>
 
-    <!-- 2. Offene Sendungen -->
-    <section class="karte">
-      <h2><span class="schritt">2</span> Zu verschicken <span id="anzahl" class="zahl">0</span></h2>
-      <ol id="offen" class="liste"></ol>
-      <p id="leer" class="leise">Noch nichts in der Liste.</p>
-      <p id="kaufhinweis" class="kasten" hidden></p>
-    </section>
-
-    <!-- 3. Marken laden und Etiketten bauen -->
-    <section class="karte">
-      <h2><span class="schritt">3</span> Marken-PDF und Etiketten</h2>
-      <label class="datei">
-        <input type="file" id="pdf" accept="application/pdf,.pdf">
-        <span>Marken-PDF aus „Dateien“ wählen</span>
-      </label>
-      <label class="haken"><input type="checkbox" id="ganzeSeite"> Eine Marke pro Seite (falls Marken falsch zerschnitten werden)</label>
-      <p id="markenstatus" class="leise"></p>
-      <ol id="zuordnung" class="zuordnung"></ol>
-      <div class="knoepfe">
-        <button id="bauen" disabled>Etiketten erstellen</button>
-      </div>
-      <div id="fertig" hidden>
-        <ul id="bauhinweise" class="hinweise"></ul>
-        <div class="knoepfe">
-          <button id="teilen">An Phomemo-App senden</button>
-          <a id="oeffnen" class="knopf zweit" target="_blank" rel="noopener">PDF öffnen</a>
+    <!-- LISTE -->
+    <section class="ansicht" data-ansicht="liste" hidden>
+      <div class="karte">
+        <ol id="offen" class="liste"></ol>
+        <div id="leer" class="leerzustand">
+          <div class="gross">📭</div>
+          <p>Noch keine Adressen.</p>
+          <button class="zweit" data-gehe="erfassen">Adresse erfassen</button>
         </div>
-        <button id="verschickt" class="zweit breit">Gedruckt – als verschickt markieren</button>
       </div>
+      <button id="zumDrucken" class="breit" data-gehe="drucken" hidden>Weiter: Marken kaufen und drucken →</button>
     </section>
 
-    <!-- Versandliste -->
-    <section class="karte">
-      <details>
-        <summary><h2>Versandliste (30 Tage)</h2></summary>
+    <!-- DRUCKEN -->
+    <section class="ansicht" data-ansicht="drucken" hidden>
+      <ol class="schritte">
+        <li class="karte" id="schrittKaufen">
+          <h2><span class="nr">A</span> Marken kaufen</h2>
+          <p id="kaufText">Noch keine Adressen in der Liste.</p>
+          <a class="knopf zweit breit" href="https://www.deutschepost.de/internetmarke" target="_blank" rel="noopener">Post-Shop öffnen ↗</a>
+          <p class="leise">Im Shop „Maxibrief“ wählen, Anzahl wie oben, bezahlen und das PDF in „Dateien“ sichern.</p>
+        </li>
+        <li class="karte" id="schrittPdf">
+          <h2><span class="nr">B</span> Marken-PDF laden</h2>
+          <label class="datei">
+            <input type="file" id="pdf" accept="application/pdf,.pdf">
+            <span>📄 PDF aus „Dateien“ wählen</span>
+          </label>
+          <p id="markenstatus" class="status"></p>
+          <ol id="zuordnung" class="zuordnung"></ol>
+          <label class="haken"><input type="checkbox" id="ganzeSeite"> Marken werden falsch zerschnitten? Dann: eine Marke pro Seite</label>
+        </li>
+        <li class="karte" id="schrittDruck">
+          <h2><span class="nr">C</span> Etiketten drucken</h2>
+          <button id="bauen" class="breit" disabled>Etiketten erstellen</button>
+          <div id="fertig" hidden>
+            <ul id="bauhinweise" class="hinweise"></ul>
+            <div class="knoepfe">
+              <button id="teilen">🖨️ An Phomemo senden</button>
+              <a id="oeffnen" class="knopf zweit" target="_blank" rel="noopener">PDF ansehen</a>
+            </div>
+            <button id="verschickt" class="zweit breit">✓ Gedruckt – als verschickt abhaken</button>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- MEHR -->
+    <section class="ansicht" data-ansicht="mehr" hidden>
+      <div class="karte menue">
+        <button class="eintrag" id="anleitungOeffnen"><span>📖</span> Anleitung<small>So funktioniert die App in 5 Schritten</small></button>
+        <button class="eintrag" id="probeStart"><span>🧪</span> Probelauf<small>Alles mit Beispieladressen und Testmarken durchspielen</small></button>
+      </div>
+      <div class="karte">
+        <h2>Versandliste (30 Tage)</h2>
         <ol id="historie" class="liste klein"></ol>
-        <p class="leise">Wird nur auf diesem Handy gespeichert und nach 30 Tagen automatisch gelöscht.</p>
-      </details>
-    </section>
-
-    <section class="karte">
-      <details>
-        <summary><h2>Ausprobieren und Hilfe</h2></summary>
-        <p>Mit Testmarken kannst du alles durchspielen, ohne Porto zu kaufen. Die Testmarken sind <b>nicht gültig</b>.</p>
-        <button id="testmarken" class="zweit breit">Testmarken für die offene Liste laden</button>
-        <h3>So geht's</h3>
-        <ol class="anleitung">
-          <li>Käufer-Nachricht in Kleinanzeigen lange drücken, „Kopieren“, hier einfügen, „Adresse erkennen“, prüfen, „Zur Liste“.</li>
-          <li>Abends im Post-Shop so viele Maxibrief-Marken kaufen, wie in der Liste stehen. Das PDF in „Dateien“ sichern.</li>
-          <li>Hier das PDF wählen. Die Marken werden der Reihe nach den Adressen zugeordnet. Kontrollieren!</li>
-          <li>„Etiketten erstellen“, dann „An Phomemo-App senden“ und dort drucken.</li>
-          <li>Danach „als verschickt markieren“.</li>
-        </ol>
-        <p class="leise">Tipp: App über „Teilen → Zum Home-Bildschirm“ installieren. Dann bleiben die Daten zuverlässig gespeichert.</p>
-      </details>
+        <p class="leise">Nur auf diesem Handy gespeichert, wird nach 30 Tagen automatisch gelöscht.</p>
+      </div>
+      <div class="karte">
+        <h2>Gut zu wissen</h2>
+        <ul class="tipps">
+          <li>App über Safari → Teilen → „Zum Home-Bildschirm“ installieren. Dann bleiben die Daten zuverlässig gespeichert.</li>
+          <li>Briefe können nicht an eine Packstation gehen. Die App warnt dich.</li>
+          <li>Maxibrief hat eine Basis-Sendungsverfolgung über den Code auf der Marke, aber keinen Zustellnachweis.</li>
+        </ul>
+      </div>
     </section>
   </main>
+
+  <nav class="leiste">
+    <button data-gehe="erfassen" class="aktiv"><span class="ico">✍️</span>Erfassen</button>
+    <button data-gehe="liste"><span class="ico">📋</span>Liste<span id="badge" class="badge" hidden>0</span></button>
+    <button data-gehe="drucken"><span class="ico">🖨️</span>Drucken</button>
+    <button data-gehe="mehr"><span class="ico">☰</span>Mehr</button>
+  </nav>
+
+  <!-- Hilfe-Blatt -->
+  <div id="hilfe" class="blatt" hidden>
+    <div class="blatt-inhalt">
+      <h2 id="hilfeTitel"></h2>
+      <div id="hilfeText"></div>
+      <button id="hilfeZu" class="breit">Verstanden</button>
+    </div>
+  </div>
+
+  <!-- Anleitung -->
+  <div id="anleitung" class="blatt voll" hidden>
+    <div class="blatt-inhalt">
+      <div id="folie"></div>
+      <div class="punkte" id="punkte"></div>
+      <div class="knoepfe">
+        <button id="folieZurueck" class="zweit">Zurück</button>
+        <button id="folieWeiter">Weiter</button>
+      </div>
+      <button id="anleitungZu" class="textknopf">Überspringen</button>
+    </div>
+  </div>
+
   <div id="meldung" class="meldung" hidden></div>
 </body>
 </html>

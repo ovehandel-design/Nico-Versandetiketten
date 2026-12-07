@@ -1,5 +1,5 @@
 // Offline-Cache: Die App funktioniert nach dem ersten Öffnen auch ohne Internet.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const DATEIEN = [
   './', 'index.html', 'style.css', 'app.js', 'parser.js', 'speicher.js', 'etikett.js', 'blobs.js', 'marken.js',
   'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',

@@ -4,6 +4,9 @@ Kleine Web-App fürs iPhone: Käufer-Adresse aus dem Kleinanzeigen-Chat einfüge
 
 **Version 1, Halbautomatik:** Die Marke wird weiterhin selbst im Post-Shop gekauft. Ohne Gewerbe gibt es keine Schnittstelle der Post zum automatischen Kauf.
 
+## Bedienung
+Menü unten: Erfassen, Liste, Drucken, Mehr. Das „?“ oben rechts erklärt die jeweilige Seite. Beim ersten Start kommen Startbildschirm und Kurzanleitung, unter „Mehr“ gibt es einen Probelauf mit Beispieladressen und Testmarken (echte Liste bleibt unberührt).
+
 ## Ablauf
 1. Chat-Nachricht einfügen → „Adresse erkennen“ → prüfen → „Zur Liste“.
 2. So viele Maxibrief-Marken kaufen, wie in der Liste stehen, PDF in „Dateien“ sichern.
