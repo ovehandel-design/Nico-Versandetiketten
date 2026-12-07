@@ -1,0 +1,73 @@
+:root {
+  --blau: #1d4ed8;
+  --blau-hell: #e0e7ff;
+  --text: #111827;
+  --leise: #6b7280;
+  --rand: #e5e7eb;
+  --hinter: #f3f4f6;
+  --rot: #b91c1c;
+  --gelb: #fef3c7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--hinter);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
+header { padding: 18px 16px 6px; max-width: 640px; margin: 0 auto; }
+h1 { margin: 0; font-size: 1.5rem; }
+.unter { margin: 2px 0 0; color: var(--leise); font-size: .9rem; }
+main { max-width: 640px; margin: 0 auto; padding: 0 12px; }
+.karte { background: #fff; border-radius: 14px; padding: 14px; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+h2 { font-size: 1.1rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 1rem; margin: 14px 0 6px; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary h2 { margin: 0; }
+summary h2::after { content: "▸"; margin-left: auto; color: var(--leise); }
+details[open] summary h2::after { content: "▾"; }
+details[open] summary { margin-bottom: 10px; }
+.schritt { background: var(--blau); color: #fff; border-radius: 50%; width: 24px; height: 24px; display: inline-grid; place-items: center; font-size: .85rem; }
+.zahl { background: var(--blau-hell); color: var(--blau); border-radius: 999px; padding: 1px 10px; font-size: .9rem; }
+textarea, input[type=text], input:not([type]), input[inputmode] {
+  width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--rand); border-radius: 10px; background: #fff;
+}
+label { display: block; font-size: .85rem; color: var(--leise); margin: 8px 0 0; }
+label input { margin-top: 3px; color: var(--text); }
+.reihe { display: flex; gap: 8px; }
+.plz { flex: 0 0 34%; }
+.ort { flex: 1; }
+.knoepfe { display: flex; gap: 8px; margin-top: 10px; }
+.knoepfe > * { flex: 1; }
+button, .knopf {
+  font: inherit; font-size: 16px; font-weight: 600; padding: 12px; border-radius: 10px; border: 0;
+  background: var(--blau); color: #fff; text-align: center; text-decoration: none; cursor: pointer;
+}
+button.zweit, .knopf.zweit { background: var(--blau-hell); color: var(--blau); }
+button:disabled { opacity: .45; }
+.breit { width: 100%; margin-top: 10px; }
+.hinweise { margin: 0 0 4px; padding: 0; list-style: none; }
+.hinweise li { background: var(--gelb); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: .9rem; }
+.liste { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+.liste > li { display: flex; gap: 8px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--rand); counter-increment: n; }
+.liste > li:first-child { border-top: 0; }
+#offen > li::before { content: counter(n); color: var(--leise); font-weight: 600; min-width: 18px; }
+.liste .adresse { flex: 1; line-height: 1.35; }
+.notiz { color: var(--leise); font-size: .85rem; margin-top: 2px; }
+.aktionen { display: flex; gap: 4px; }
+.aktionen button { padding: 6px 9px; background: var(--hinter); color: var(--text); font-size: 15px; }
+.liste.klein li { font-size: .9rem; }
+.datum { color: var(--leise); min-width: 48px; }
+.leise { color: var(--leise); font-size: .9rem; }
+.kasten { background: var(--blau-hell); color: var(--blau); border-radius: 10px; padding: 10px; font-weight: 600; margin: 10px 0 0; }
+.datei { display: block; position: relative; border: 2px dashed var(--blau); border-radius: 12px; padding: 18px; text-align: center; color: var(--blau); font-weight: 600; font-size: 1rem; }
+.datei input { position: absolute; inset: 0; opacity: 0; }
+.haken { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.zuordnung { list-style: none; padding: 0; margin: 10px 0 0; }
+.zuordnung li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rand); }
+.zuordnung .marke { width: 45%; min-height: 40px; display: grid; place-items: center; background: var(--hinter); border-radius: 6px; }
+.zuordnung img { max-width: 100%; max-height: 110px; display: block; }
+.zuordnung .fehlt { color: var(--rot); }
+.anleitung { padding-left: 20px; line-height: 1.45; }
+.meldung { position: fixed; left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 616px; margin: 0 auto;
+  background: #111827; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: .95rem; }
+.meldung.fehler { background: var(--rot); }
